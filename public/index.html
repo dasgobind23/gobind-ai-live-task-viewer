@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Gobind AI Live Task Viewer powered by TinyFish">
+  <title>Gobind AI | Live Task Viewer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">G</span>
+        <span><strong>GOBIND AI</strong><small>LIVE TASK VIEWER</small></span>
+      </a>
+      <div class="connection"><span class="pulse" id="healthDot"></span><span id="healthText">Checking server…</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">BROWSER MISSION CONTROL</p>
+        <h1>Watch the web<br><span>work for you.</span></h1>
+        <p class="hero-copy">Launch a TinyFish browser task and follow its live events from one simple dashboard.</p>
+      </section>
+
+      <section class="panel task-panel">
+        <div class="section-heading"><div><p class="eyebrow">NEW MISSION</p><h2>Start a browser task</h2></div><span class="step-tag">PHASE 1</span></div>
+        <form id="taskForm">
+          <label for="targetUrl">Website URL</label>
+          <input id="targetUrl" type="url" value="https://www.google.com" placeholder="https://example.com" required>
+          <label for="taskGoal">Task instructions</label>
+          <textarea id="taskGoal" rows="3" maxlength="5000" placeholder="Tell the browser what to do…" required>Search Google for the official TinyFish website and report its page title.</textarea>
+          <div class="button-row">
+            <button class="primary-button" id="startButton" type="submit"><span>▶</span> Start task</button>
+            <button class="stop-button" id="stopButton" type="button" disabled>■ Stop</button>
+          </div>
+        </form>
+        <p class="privacy-note">🔒 Your TinyFish API key stays on the server. Never paste it into this page or GitHub.</p>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-heading"><div><p class="eyebrow">REMOTE BROWSER</p><h2>Live preview</h2></div><span class="live-label" id="liveLabel">IDLE</span></div>
+        <div class="preview-placeholder" id="previewPlaceholder">
+          <div class="browser-symbol">▣</div>
+          <strong>Browser preview will appear here</strong>
+          <span>Start a task to receive a TinyFish streaming preview URL.</span>
+        </div>
+        <iframe id="browserFrame" title="TinyFish live browser preview" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
+        <a id="openPreview" class="preview-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open preview in a new tab ↗</a>
+        <p class="preview-hint">Preview availability and iframe embedding depend on the streaming URL and provider policy.</p>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="section-heading"><div><p class="eyebrow">REAL-TIME EVENTS</p><h2>Activity timeline</h2></div><button class="quiet-button" id="clearLog" type="button">Clear</button></div>
+        <ol id="activityLog" class="activity-log"><li class="empty-log">No activity yet. Your task events will appear here.</li></ol>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading"><div><p class="eyebrow">LOCAL DEVICE</p><h2>Recent tasks</h2></div><button class="quiet-button" id="clearHistory" type="button">Clear history</button></div>
+        <div id="historyList" class="history-list"><p class="empty-log">No saved tasks on this device yet.</p></div>
+      </section>
+    </main>
+    <footer>Gobind AI Live Task Viewer · Phase 1 · Powered by TinyFish</footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
